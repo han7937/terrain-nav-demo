@@ -14,7 +14,9 @@
     .shell { max-width: 1120px; margin: 0 auto; padding: 28px 48px 30px; }
     header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #333b3e; font-size: .875rem; color: #aebbbb; }
     .brand { font-weight: 600; letter-spacing: .08em; color: #dfe8e5; }
-    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 368px); align-items: center; gap: 72px; padding: 32px 0; }
+    main { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.6fr); align-items: center; gap: 36px; padding: 32px 0; }
+    .real-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; }
+    #field-demo { scroll-margin-top: 20px; }
     .eyebrow { margin: 0 0 22px; font-size: .875rem; letter-spacing: .12em; color: #8be2c1; }
     h1 { margin: 0; font-size: clamp(3.8rem, 7vw, 6rem); font-weight: 650; line-height: 1; letter-spacing: -.05em; }
     h2 { margin: 23px 0 20px; font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.45; font-weight: 500; letter-spacing: -.03em; }
@@ -26,7 +28,7 @@
     figcaption { display: flex; justify-content: space-between; gap: 16px; margin: 14px 0 0; color: #aebbbb; font-size: .875rem; }
     footer { border-top: 1px solid #333b3e; padding-top: 18px; color: #8d9a9d; font-size: .875rem; }
     a { color: #8be2c1; }
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       .shell { padding: 22px 24px 28px; }
       main { grid-template-columns: 1fr; gap: 30px; padding: 30px 0; }
       .eyebrow { margin-bottom: 16px; }
@@ -35,6 +37,9 @@
       .topics { margin-top: 20px; padding-top: 16px; }
       figure { max-width: 430px; }
       video { max-height: none; }
+    }
+    @media (max-width: 550px) {
+      .real-videos { grid-template-columns: 1fr; gap: 26px; }
     }
 
     .simulation-section { padding: 32px 0 40px; border-top: 1px solid #333b3e; }
@@ -63,13 +68,22 @@
         <p class="description">基于头部 Pitch / Yaw 自由度主动感知地形，结合深度视觉与强化学习，实现地形导航。</p>
         <ul class="topics" aria-label="项目技术"><li>头部主动感知</li><li>深度导航</li><li>强化学习</li></ul>
       </section>
-      <figure>
-        <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="主动感知地形导航实机演示视频">
-          <source src="terrain-nav-demo.mp4" type="video/mp4">
-          您的浏览器不支持内嵌视频，请<a href="terrain-nav-demo.mp4">打开视频文件</a>观看。
-        </video>
-        <figcaption><span>主动感知地形导航演示</span><span>00:23</span></figcaption>
-      </figure>
+      <div class="real-videos">
+        <figure>
+          <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="主动感知地形导航实机演示视频">
+            <source src="terrain-nav-demo.mp4" type="video/mp4">
+            <a href="terrain-nav-demo.mp4">打开视频文件</a>
+          </video>
+          <figcaption><span>主动感知地形导航演示</span><span>00:23</span></figcaption>
+        </figure>
+        <figure id="field-demo">
+          <video controls playsinline preload="metadata" poster="terrain-field-demo.jpg" aria-labelledby="field-demo-title">
+            <source src="terrain-field-demo.mp4" type="video/mp4">
+            <a href="terrain-field-demo.mp4">打开视频文件</a>
+          </video>
+          <figcaption><span id="field-demo-title">室内行走实机演示</span><span>00:25</span></figcaption>
+        </figure>
+      </div>
     </main>
     <section class="simulation-section" id="simulation" aria-labelledby="simulation-title">
       <h2 id="simulation-title">仿真演示</h2>
