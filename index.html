@@ -36,11 +36,25 @@
       figure { max-width: 430px; }
       video { max-height: none; }
     }
+
+    .simulation-section { padding: 32px 0 40px; border-top: 1px solid #333b3e; }
+    .simulation-section h2 { margin: 0 0 14px; font-size: 2rem; }
+    .simulation-intro { margin: 0 0 26px; color: #b9c5c6; font-size: 1rem; line-height: 1.8; }
+    .simulation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .simulation-card { overflow: hidden; border: 1px solid #354143; border-radius: 12px; background: #151d1f; }
+    .simulation-preview { display: block; background: #080b0c; }
+    .simulation-preview img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+    .simulation-body { padding: 20px; }
+    .simulation-body h3 { margin: 0 0 12px; font-size: 1.2rem; line-height: 1.5; font-weight: 550; }
+    .simulation-meta { margin: 0 0 22px; color: #aebbbb; font-size: .875rem; }
+    .simulation-watch { display: inline-block; text-decoration: none; border: 1px solid #55756a; padding: 10px 16px; border-radius: 6px; font-size: .95rem; }
+    .simulation-watch:hover { background: #253b34; }
+    @media (max-width: 760px) { .simulation-grid { grid-template-columns: 1fr; } .simulation-section { padding-top: 28px; } }
   </style>
 </head>
 <body>
   <div class="shell">
-    <header><span class="brand">TERRAIN / NAV</span><span>项目视频</span></header>
+    <header><span class="brand">TERRAIN / NAV</span><a href="#simulation">仿真演示</a></header>
     <main>
       <section aria-labelledby="title">
         <p class="eyebrow">人形机器人 · 实机演示</p>
@@ -57,6 +71,24 @@
         <figcaption><span>主动感知地形导航演示</span><span>00:23</span></figcaption>
       </figure>
     </main>
+    <section class="simulation-section" id="simulation" aria-labelledby="simulation-title">
+      <h2 id="simulation-title">仿真演示</h2>
+      <p class="simulation-intro">平台通道、障碍场景与柱阵地形的导航录屏。</p>
+      <div class="simulation-grid">
+        <article class="simulation-card">
+          <a class="simulation-preview" href="terrain-demo-20260907.html" aria-label="观看平台通道仿真演示"><img src="terrain-demo-20260907.jpg" alt="平台通道仿真演示画面" loading="lazy"></a>
+          <div class="simulation-body"><h3>平台通道仿真演示</h3><p class="simulation-meta">2026.09.07 · 00:52</p><a class="simulation-watch" href="terrain-demo-20260907.html">观看视频</a></div>
+        </article>
+        <article class="simulation-card">
+          <a class="simulation-preview" href="terrain-demo-20260911.html" aria-label="观看障碍场景仿真演示"><img src="terrain-demo-20260911.jpg" alt="障碍场景仿真演示画面" loading="lazy"></a>
+          <div class="simulation-body"><h3>障碍场景仿真演示</h3><p class="simulation-meta">2026.09.11 · 01:14</p><a class="simulation-watch" href="terrain-demo-20260911.html">观看视频</a></div>
+        </article>
+        <article class="simulation-card">
+          <a class="simulation-preview" href="terrain-demo-20260915.html" aria-label="观看柱阵地形仿真演示"><img src="terrain-demo-20260915.jpg" alt="柱阵地形仿真演示画面" loading="lazy"></a>
+          <div class="simulation-body"><h3>柱阵地形仿真演示</h3><p class="simulation-meta">2026.09.15 · 00:07</p><a class="simulation-watch" href="terrain-demo-20260915.html">观看视频</a></div>
+        </article>
+      </div>
+    </section>
     <footer>项目演示 · 主动感知地形导航</footer>
   </div>
 </body>
